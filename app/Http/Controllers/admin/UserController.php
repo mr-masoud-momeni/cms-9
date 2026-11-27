@@ -164,8 +164,8 @@ class UserController extends Controller
      */
     public function edit($uuid)
     {
-        $User = User::all()->where('uuid' , $uuid)->first();
-        $permissions = permission::all()->sortBy('id');
+        $User = User::where('uuid', $uuid)->firstOrFail();
+        $permissions = Permission::all()->sortBy('id');
         $Roles = Role::all()->sortBy('id');
         return view('Backend.auth.EditUser' , compact('User','permissions' , 'Roles'));
     }
@@ -188,8 +188,7 @@ class UserController extends Controller
             'content_limit' => ['nullable', 'integer', 'min:0'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
         ]);
-        $user = auth()->user();
-        $user = $user->find($id);
+        $user = User::findOrFail($id);
         $user->name = $request->name;
         $user->phone = $request->phone;
         if($request->email && $request->email !== $user->email){
