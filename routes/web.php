@@ -13,6 +13,7 @@ use App\Http\Controllers\Auth\BuyerAuthController;
 use App\Http\Controllers\customer\CardToCardController;
 use App\Http\Controllers\customer\BaleConnectionController;
 use App\Http\Controllers\customer\ShopSettingsController;
+use App\Http\Controllers\customer\ShopPasswordController;
 
 /*
 |--------------------------------------------------------------------------
@@ -97,6 +98,8 @@ Route::group(
         Route::get('/dashboard', function () { return view('Customer.dashboard'); })->name('dashboard');
         Route::get('/settings', [ShopSettingsController::class, 'edit'])->name('settings.edit');
         Route::post('/settings', [ShopSettingsController::class, 'update'])->name('settings.update');
+        Route::get('/password', [ShopPasswordController::class, 'edit'])->name('password.edit');
+        Route::post('/password', [ShopPasswordController::class, 'update'])->name('password.update');
         Route::resource('/product', 'ProductController');
         Route::post('/orders/{order}/payment/approve', 'OrderController@approvePayment')->name('orders.payment.approve');
         Route::post('/orders/{order}/payment/reject', 'OrderController@rejectPayment')->name('orders.payment.reject');
