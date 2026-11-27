@@ -71,31 +71,31 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="name-store">نام فروشگاه</label>
-                                    <input type="text" name="nameStore" class="form-control" id="nameStore"  value="@if(isset($User->shop->first()->name)){{ $User->shop->first()->name }}@endif" required>
+                                    <input type="text" name="nameStore" class="form-control" id="nameStore"  value="@if(isset(optional($User->shop)->name)){{ optional($User->shop)->name }}@endif" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="name">نام انگلیسی</label>
-                                    <input type="text" name="nameStoreEn" class="form-control" id="nameStoreEn"  value="@if(isset($User->shop->first()->slug)){{ $User->shop->first()->slug }}@endif" >
+                                    <input type="text" name="nameStoreEn" class="form-control" id="nameStoreEn"  value="@if(isset(optional($User->shop)->slug)){{ optional($User->shop)->slug }}@endif" >
                                 </div>
                                 <div class="form-group">
                                     <label for="name">نام دامنه</label>
-                                    <input type="text" name="domain" class="form-control" id="domain"  value="@if(isset($User->shop->first()->domain)){{ $User->shop->first()->domain }}@endif" required dir="ltr">
+                                    <input type="text" name="domain" class="form-control" id="domain"  value="@if(isset(optional($User->shop)->domain)){{ optional($User->shop)->domain }}@endif" required dir="ltr">
                                 </div>
                                 <div class="form-group">
                                     <label for="description">توضیحات فروشگاه</label>
-                                    <textarea name="description" class="form-control" id="description" rows="3">{{ $User->shop->first()->description ?? '' }}</textarea>
+                                    <textarea name="description" class="form-control" id="description" rows="3">{{ optional($User->shop)->description ?? '' }}</textarea>
                                 </div>
 
                                 <div class="form-group">
                                     <label for="content_limit">تعداد مجاز محصولات و مقاله‌ها (برای هرکدام)</label>
                                     <input type="number" name="content_limit" class="form-control" id="content_limit"
-                                           value="{{ old('content_limit', $User->shop->first()->content_limit ?? '') }}" min="0" step="1"
+                                           value="{{ old('content_limit', optional($User->shop)->content_limit ?? '') }}" min="0" step="1"
                                            placeholder="خالی = نامحدود">
                                     <small class="help-block">مثلاً عدد ۵ یعنی حداکثر ۵ محصول و جداگانه ۵ مقاله. خالی گذاشتن فیلد یعنی نامحدود؛ صفر یعنی امکان ثبت محصول یا مقاله جدید وجود ندارد.</small>
                                 </div>
                                 <div class="form-group">
                                     <label for="logo">لوگوی فروشگاه</label>
-                                    @if($User->shop->first()->logo ?? null)<div style="margin-bottom:10px;"><img src="{{ asset($User->shop->first()->logo) }}" alt="لوگوی فروشگاه" style="max-width:100px;max-height:100px;"></div>@endif
+                                    @if(optional($User->shop)->logo)<div style="margin-bottom:10px;"><img src="{{ asset($User->shop->logo) }}" alt="لوگوی فروشگاه" style="max-width:100px;max-height:100px;"></div>@endif
                                     <input type="file" name="logo" class="form-control" id="logo" accept="image/jpeg,image/png,image/webp">
                                 </div>
                                 <button type="submit" class="btn btn-success">ذخیره تغییرات</button>
