@@ -9,6 +9,12 @@
             </a>
         </li>
 
+        <li>
+            <a href="{{ route('shop.password.edit') }}" class="{{ Route::currentRouteName() == 'shop.password.edit' ? 'active-sidebar' : '' }}">
+                تغییر رمز عبور
+            </a>
+        </li>
+
         @role('shop_owner')
         @php
             $shopMenuOpen = Route::is(
