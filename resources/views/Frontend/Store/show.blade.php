@@ -7,7 +7,7 @@
 @endsection
 
 @section('page-styles')
-    <link rel="stylesheet" href="{{ asset('frontend/css/store-show.css') }}">
+    <link rel="stylesheet" href="{{ asset('frontend/css/store-show.css') }}?v=20261128">
 @endsection
 
 @section('Main')
