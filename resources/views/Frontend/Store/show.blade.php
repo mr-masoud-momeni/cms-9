@@ -25,7 +25,7 @@
                 </div>
 
                 <div class="store-price">
-                    {{ $product->price }}
+                    {{ number_format((float) $product->price) }} تومان
                 </div>
 
                 @if($product->available_stock <= 0)
