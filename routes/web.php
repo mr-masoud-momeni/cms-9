@@ -205,7 +205,7 @@ Route::get('/', function () {
         return view('platform.landing-preview');
     }
 
-    return app(\\App\\Http\\Controllers\\front\\IndexController::class)->shop();
+    return app(\App\Http\Controllers\front\IndexController::class)->shop();
 })->middleware('shop.context')->name('index.show');
 
 Route::redirect('/platform-preview', '/', 301)->name('platform.landing.preview');
@@ -219,11 +219,11 @@ Route::post('/platform-request', function (Request $request) {
         'description' => ['nullable', 'string', 'max:2000'],
     ]);
 
-    $body = "درخواست جدید راه‌اندازی فروشگاه اکتوشاپ\\n\\n"
-        . "نام: {$data['full_name']}\\n"
-        . "شماره تماس: {$data['phone']}\\n"
-        . "کسب‌وکار: " . ($data['business'] ?? 'ثبت نشده') . "\\n"
-        . "زمینه فعالیت: " . ($data['category'] ?? 'ثبت نشده') . "\\n"
+    $body = "درخواست جدید راه‌اندازی فروشگاه اکتوشاپ\n\n"
+        . "نام: {$data['full_name']}\n"
+        . "شماره تماس: {$data['phone']}\n"
+        . "کسب‌وکار: " . ($data['business'] ?? 'ثبت نشده') . "\n"
+        . "زمینه فعالیت: " . ($data['category'] ?? 'ثبت نشده') . "\n"
         . "توضیحات: " . ($data['description'] ?? 'ثبت نشده');
 
     Mail::raw($body, function ($message) {
