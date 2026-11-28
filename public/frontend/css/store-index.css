@@ -101,7 +101,7 @@
         transparent 100%
     );
     opacity: 1;
-    transition: opacity .3s ease;
+    transition: background .3s ease;
     z-index: 2;
     pointer-events: none;
 }
