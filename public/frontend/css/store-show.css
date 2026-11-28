@@ -103,3 +103,37 @@
         display: block;
     }
 }
+
+
+/* Instagram-inspired product image frame */
+.store-product-detail .store-detail-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    padding: 14px;
+    overflow: hidden;
+    border: 1px solid #eeeeee;
+    border-radius: 16px;
+    background: #f7f7f7;
+}
+
+.store-product-detail .store-detail-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+}
+
+@media (max-width: 576px) {
+    .store-product-detail .store-detail-media {
+        padding: 10px;
+        border-radius: 13px;
+    }
+
+    .store-product-detail .store-detail-image {
+        border-radius: 8px;
+    }
+}
