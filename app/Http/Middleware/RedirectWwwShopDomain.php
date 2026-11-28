@@ -1,8 +1,8 @@
 <?php
 
-namespace App\Http\Middleware;
+namespace App\\Http\\Middleware;
 
-use App\Models\Shop;
+use App\\Models\\Shop;
 use Closure;
 
 class RedirectWwwShopDomain
@@ -16,9 +16,10 @@ class RedirectWwwShopDomain
         }
 
         $canonicalHost = substr($host, 4);
+        $platformDomain = preg_replace('/^www\\./i', '', config('app.platform_domain', 'octoshop.ir'));
 
-        // فقط دامنه‌هایی را ریدایرکت کن که واقعاً فروشگاه ثبت‌شده دارند.
-        if (! Shop::where('domain', $canonicalHost)->exists()) {
+        // دامنه اصلی پلتفرم و دامنه فروشگاه‌های ثبت‌شده هر دو باید canonical بدون www داشته باشند.
+        if ($canonicalHost !== $platformDomain && ! Shop::where('domain', $canonicalHost)->exists()) {
             return $next($request);
         }
 
