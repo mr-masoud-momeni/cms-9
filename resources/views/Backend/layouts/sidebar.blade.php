@@ -40,5 +40,12 @@
 {{--                <li><a class="{{Request::is('admin/category/create/product') ? 'active-sidebar' : ''}}" href="{{route('catProduct.create')}}">ایجاد دسته بندی</a></li>--}}
 {{--            </ul>--}}
 {{--        </li>--}}
+        <li class="dropdown {{ Request::is('admin/platform-articles*') ? 'open' : '' }}">
+            <a href="#" class="dropdown-toggle" data-toggle="dropdown">بلاگ اکتوشاپ<span class="caret"></span></a>
+            <ul class="dropdown-menu" role="menu">
+                <li><a class="{{ Request::is('admin/platform-articles/create') ? 'active-sidebar' : '' }}" href="{{ route('admin.platform-articles.create') }}">نوشتن آموزش</a></li>
+                <li><a class="{{ Request::is('admin/platform-articles') || Request::is('admin/platform-articles/*') ? 'active-sidebar' : '' }}" href="{{ route('admin.platform-articles.index') }}">مدیریت آموزش‌ها</a></li>
+            </ul>
+        </li>
     </ul>
 </div>
