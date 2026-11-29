@@ -236,6 +236,6 @@
 @endif
 
 </main>
-<footer><div class="container footer-inner"><div><div class="footer-brand">اکتوشاپ</div><p>راه ساده‌تر برای شروع فروش اینترنتی</p></div><p>© تمامی حقوق برای اکتوشاپ محفوظ است.</p></div></footer>
+<footer><div class="container footer-inner"><div><div class="footer-brand">اکتوشاپ</div><p>راه ساده‌تر برای شروع فروش اینترنتی</p></div><div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap"><a href="/blog">آموزش‌ها</a><p>© تمامی حقوق برای اکتوشاپ محفوظ است.</p></div></div></footer>
  
 </body></html>
