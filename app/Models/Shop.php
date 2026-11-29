@@ -51,14 +51,21 @@ class Shop extends Model
         'description',
         'shipping_cost',
         'content_limit',
+        'plan_id',
     ];
 
     protected $casts = [
         'content_limit' => 'integer',
+        'plan_id' => 'integer',
     ];
 
     public function getRoutekeyName(){
         return 'slug';
+    }
+
+    public function plan()
+    {
+        return $this->belongsTo(Plan::class);
     }
 
     public function owner()
