@@ -1,17 +1,17 @@
 <?php
 
-namespace App\\Http\\Controllers\\admin;
+namespace App\Http\Controllers\admin;
 
-use App\\Models\\Article;
-use App\\Services\\ImageUploadService;
-use Illuminate\\Http\\Request;
+use App\Models\Article;
+use App\Services\ImageUploadService;
+use Illuminate\Http\Request;
 
 class PlatformArticleController extends AdminController
 {
     private function ensurePlatformDomain(): void
     {
-        $platformDomain = preg_replace('/^www\\./i', '', config('app.platform_domain', 'octoshop.ir'));
-        $requestHost = preg_replace('/^www\\./i', '', request()->getHost());
+        $platformDomain = preg_replace('/^www\./i', '', config('app.platform_domain', 'octoshop.ir'));
+        $requestHost = preg_replace('/^www\./i', '', request()->getHost());
 
         abort_unless($requestHost === $platformDomain, 404);
     }
