@@ -140,7 +140,9 @@ class PlatformArticleController extends AdminController
 
         $this->deleteArticleImages($images);
 
-        return response()->json(['success' => ['id' => $articleId]]);
+        return redirect()
+            ->route('admin.platform-articles.index')
+            ->with('deletearticle', 'مقاله با موفقیت حذف شد.');
     }
 
     private function deleteArticleImages($images): void
