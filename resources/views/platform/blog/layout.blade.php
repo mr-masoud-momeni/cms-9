@@ -55,6 +55,13 @@
         .article-cover{width:100%;max-height:440px;object-fit:cover;border-radius:15px;border:1px solid var(--line);margin-bottom:28px}
         .article-content{font-size:14px;line-height:2.5;color:#d5e3e9;overflow-wrap:anywhere}
         .article-content p{margin:0 0 16px}
+        .article-content h2,.article-content h3,.article-content h4{color:#f2fbff;line-height:1.9;margin:30px 0 12px}
+        .article-content ul,.article-content ol{padding-right:28px;margin:0 0 18px}
+        .article-content blockquote{margin:22px 0;padding:12px 18px;border-right:3px solid var(--cyan);background:#ffffff08;border-radius:8px}
+        .article-content a{color:var(--cyan);text-decoration:underline}
+        .article-content img{max-width:100%;height:auto;border-radius:10px}
+        .article-content table{width:100%;border-collapse:collapse;margin:20px 0}
+        .article-content th,.article-content td{border:1px solid var(--line);padding:8px 10px;text-align:right}
         .article-cta{margin-top:45px;padding:25px;border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:20px}
         .article-cta strong{display:block;font-size:15px}
         .article-cta span{font-size:11px;color:var(--muted)}
