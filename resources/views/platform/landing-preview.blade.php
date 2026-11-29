@@ -60,12 +60,27 @@
         .float-chip{color:#163044}
         @media(max-width:640px){.trust-strip{background:#0e263a}}
 
+
+        /* Platform learning cards */
+        .learning-section{background:#0a192f;border-top:1px solid #20384b}
+        .learning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+        .learning-card{background:#0e263a;border:1px solid #20384b;border-radius:14px;overflow:hidden;transition:.2s}
+        .learning-card:hover{border-color:#41faf180;transform:translateY(-3px)}
+        .learning-card img,.learning-placeholder{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#12394a}
+        .learning-placeholder{display:grid;place-items:center;color:#41faf1;font-size:34px}
+        .learning-card-body{padding:17px}
+        .learning-card time{font-size:10px;color:#8fa8b8}
+        .learning-card h3{font-size:14px;line-height:1.9;margin:6px 0 10px;color:#f1fbfc}
+        .learning-card a{color:inherit}
+        .learning-more{display:inline-flex;margin-top:5px;color:#41faf1!important;font-size:11px;font-weight:700}
+        .learning-footer{text-align:center;margin-top:28px}
+        @media(max-width:640px){.learning-grid{grid-template-columns:1fr;gap:12px}.learning-card-body{padding:15px}}
     </style>
 </head>
 <body>
 <header class="topbar"><div class="container nav">
     <a class="brand" href="#"><span class="brand-mark">⌁</span><span>اکتوشاپ<small>فروشگاهت، ساده‌تر از همیشه</small></span></a>
-    <nav class="navlinks"><a href="#pricing">پلن‌ها</a><a href="#features">امکانات</a><a href="#how">نحوه کار</a><a class="nav-sample" href="https://chicmod.ir/" target="_blank" rel="noopener noreferrer">نمونه فروشگاه ↗</a></nav>
+    <nav class="navlinks"><a href="#pricing">پلن‌ها</a><a href="#features">امکانات</a><a href="#how">نحوه کار</a><a href="/blog">آموزش‌ها</a><a class="nav-sample" href="https://chicmod.ir/" target="_blank" rel="noopener noreferrer">نمونه فروشگاه ↗</a></nav>
     <a class="nav-cta" href="#request">درخواست راه‌اندازی</a>
 </div></header>
 <main>
@@ -185,6 +200,41 @@
         <details class="faq"><summary>هزینه پلن اقتصادی چقدر است؟</summary><p>هزینه پلن اقتصادی سالانه ۱٬۳۵۰٬۰۰۰ تومان است.</p></details>
     </div>
 </div></section>
+
+@if(isset($articles) && $articles->isNotEmpty())
+<section class="learning-section" id="learning">
+    <div class="container">
+        <div class="section-head">
+            <span class="section-kicker">دانش برای رشد کسب‌وکار</span>
+            <h2>از فروش آنلاین بیشتر بدان.</h2>
+            <p>آموزش‌ها و راهنماهایی برای ساختن و بهتر مدیریت کردن کسب‌وکار آنلاین.</p>
+        </div>
+        <div class="learning-grid">
+            @foreach($articles as $article)
+                @php($articleImage = data_get($article->images, 'thum'))
+                <article class="learning-card">
+                    <a href="{{ route('article.show', $article->slug) }}">
+                        @if($articleImage)
+                            <img src="{{ asset(ltrim($articleImage, '/')) }}" alt="{{ $article->title }}" loading="lazy">
+                        @else
+                            <div class="learning-placeholder">⌁</div>
+                        @endif
+                    </a>
+                    <div class="learning-card-body">
+                        <time datetime="{{ optional($article->created_at)->toDateString() }}">{{ optional($article->created_at)->format('Y/m/d') }}</time>
+                        <h3><a href="{{ route('article.show', $article->slug) }}">{{ $article->title }}</a></h3>
+                        <a class="learning-more" href="{{ route('article.show', $article->slug) }}">مطالعه آموزش ←</a>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+        <div class="learning-footer">
+            <a class="btn btn-primary" href="{{ route('platform.blog.index') }}">مشاهده همه آموزش‌ها</a>
+        </div>
+    </div>
+</section>
+@endif
+
 </main>
 <footer><div class="container footer-inner"><div><div class="footer-brand">اکتوشاپ</div><p>راه ساده‌تر برای شروع فروش اینترنتی</p></div><p>© تمامی حقوق برای اکتوشاپ محفوظ است.</p></div></footer>
  
