@@ -40,11 +40,18 @@ class ProductController extends CustomerController
     {
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
         $shopId = $shop->id;
+        $plan = $shop->plan;
 
-        if ($shop->content_limit !== null && Product::where('shop_id', $shopId)->count() >= $shop->content_limit) {
+        if (!$plan) {
             return redirect()->back()
                 ->withInput()
-                ->withErrors(['content_limit' => 'سقف تعداد محصولات این فروشگاه تکمیل شده است؛ امکان افزودن محصول جدید وجود ندارد.']);
+                ->withErrors(['plan' => 'برای این فروشگاه پلن معتبری تنظیم نشده است؛ لطفاً با پشتیبانی تماس بگیرید.']);
+        }
+
+        if (Product::where('shop_id', $shopId)->count() >= $plan->products_limit) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['content_limit' => 'سقف تعداد محصولات پلن این فروشگاه تکمیل شده است؛ امکان افزودن محصول جدید وجود ندارد.']);
         }
 
         $validated = $request->validate([
