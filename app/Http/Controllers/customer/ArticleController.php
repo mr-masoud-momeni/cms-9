@@ -27,11 +27,18 @@ class ArticleController extends CustomerController
     public function store(Request $request)
     {
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $plan = $shop->plan;
 
-        if ($shop->content_limit !== null && Article::where('shop_id', $shop->id)->count() >= $shop->content_limit) {
+        if (!$plan) {
             return redirect()->back()
                 ->withInput()
-                ->withErrors(['content_limit' => 'سقف تعداد مقاله‌های این فروشگاه تکمیل شده است؛ امکان افزودن مقاله جدید وجود ندارد.']);
+                ->withErrors(['plan' => 'برای این فروشگاه پلن معتبری تنظیم نشده است؛ لطفاً با پشتیبانی تماس بگیرید.']);
+        }
+
+        if (Article::where('shop_id', $shop->id)->count() >= $plan->articles_limit) {
+            return redirect()->back()
+                ->withInput()
+                ->withErrors(['content_limit' => 'سقف تعداد مقاله‌های پلن این فروشگاه تکمیل شده است؛ امکان افزودن مقاله جدید وجود ندارد.']);
         }
 
         $validated = $request->validate([
