@@ -135,7 +135,6 @@ class PlatformArticleController extends AdminController
             ->firstOrFail();
 
         $images = $article->images;
-        $articleId = $article->id;
         $article->delete();
 
         $this->deleteArticleImages($images);
