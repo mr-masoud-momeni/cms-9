@@ -40,6 +40,7 @@ Route::group(
         Route::post('/pay/callback','PaymentController@callback')->name('payments.callback');
         Route::get('/pay/success/{payment}','PaymentController@success')->name('payments.success');
         Route::get('/pay/failed/{payment}','PaymentController@failed')->name('payments.failed');
+        Route::get('/blog', 'BlogController@index')->name('platform.blog.index');
         Route::get('/blog/{article}', 'BlogController@show')->name('article.show');
         Route::post('/buy' , 'BuyController@add_order')->name('buy.add');
     }
@@ -65,6 +66,14 @@ Route::group(
     ]
     , function () {
         Route::get('/dashboard', function () {return view('Backend.layouts.Master');})->name('admin.dashboard');
+
+        // مقالات سایت اصلی؛ مستقل از مقاله‌های فروشگاه‌ها
+        Route::get('/platform-articles', 'PlatformArticleController@index')->name('platform-articles.index');
+        Route::get('/platform-articles/create', 'PlatformArticleController@create')->name('platform-articles.create');
+        Route::post('/platform-articles', 'PlatformArticleController@store')->name('platform-articles.store');
+        Route::get('/platform-articles/{slug}/edit', 'PlatformArticleController@edit')->name('platform-articles.edit');
+        Route::patch('/platform-articles/{slug}', 'PlatformArticleController@update')->name('platform-articles.update');
+        Route::delete('/platform-articles/{slug}', 'PlatformArticleController@destroy')->name('platform-articles.destroy');
         Route::resource('/register' , 'UserController');
    Route::post('/register/{uuid}/regenerate-password', 'UserController@regeneratePassword')->name('register.password.regenerate');
         Route::post('/category/create', 'CategoryController@save')->name('category.save');
@@ -202,7 +211,12 @@ Route::get('/', function () {
     $requestHost = preg_replace('/^www\\./i', '', request()->getHost());
 
     if ($requestHost === $platformDomain) {
-        return view('platform.landing-preview');
+        $articles = \\App\\Models\\Article::whereNull('shop_id')
+            ->latest()
+            ->take(3)
+            ->get();
+
+        return view('platform.landing-preview', compact('articles'));
     }
 
     return app(\App\Http\Controllers\front\IndexController::class)->shop();
