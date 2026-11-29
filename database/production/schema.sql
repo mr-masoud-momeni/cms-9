@@ -132,3 +132,10 @@ SET @sql = (
 PREPARE stmt FROM @sql;
 EXECUTE stmt;
 DEALLOCATE PREPARE stmt;
+
+-- 2026-11-29
+-- Allow platform-level blog articles to share the articles table.
+-- Existing store articles retain their shop_id values; only platform articles
+-- created after this change use NULL.
+ALTER TABLE articles
+    MODIFY shop_id BIGINT UNSIGNED NULL;
