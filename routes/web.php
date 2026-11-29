@@ -32,7 +32,7 @@ use App\Http\Controllers\customer\ShopPasswordController;
 Route::group(
     [
         'middleware'=>['shop.context'],
-        'namespace'=> 'App\\Http\\Controllers\\front',
+        'namespace'=> 'App\Http\Controllers\front',
     ]
     , function () {
         Route::get('/product/{product}', 'IndexController@product')->name('front.product.show');
@@ -61,7 +61,7 @@ Route::prefix('admin')->group(function () {
 Route::group(
     [
         'middleware'=>['auth' , 'verified', 'role:admin'],
-        'namespace'=> 'App\\Http\\Controllers\\admin',
+        'namespace'=> 'App\Http\Controllers\admin',
         'prefix' => 'admin',
     ]
     , function () {
@@ -100,7 +100,7 @@ Route::prefix('shop/{path}')->group(function () {
 Route::group(
     [
         'middleware'=>['auth:shop_admin', 'role:shop_owner', 'check.shop'],
-        'namespace'=> 'App\\Http\\Controllers\\customer',
+        'namespace'=> 'App\Http\Controllers\customer',
         'prefix' => 'shop',
         'as' => 'shop.',
     ]
@@ -187,7 +187,7 @@ Route::resource('buyer/order', OrderController::class)
 Route::group(
     [
         'middleware'=>['auth:buyer','buyer.verified','role:buyer','check.shop.buyer'],
-        'namespace'=> 'App\\Http\\Controllers\\front',
+        'namespace'=> 'App\Http\Controllers\front',
         'prefix' => 'buyer',
         'as' => 'buyer.',
     ]
@@ -207,11 +207,11 @@ Route::post('/payment/card-to-card', [PaymentController::class, 'cardToCard'])->
 
 // صفحه اصلی پلتفرم؛ دامنه فروشگاه‌ها همچنان صفحه فروشگاه خودشان را نمایش می‌دهند.
 Route::get('/', function () {
-    $platformDomain = preg_replace('/^www\\./i', '', config('app.platform_domain', 'octoshop.ir'));
-    $requestHost = preg_replace('/^www\\./i', '', request()->getHost());
+    $platformDomain = preg_replace('/^www\./i', '', config('app.platform_domain', 'octoshop.ir'));
+    $requestHost = preg_replace('/^www\./i', '', request()->getHost());
 
     if ($requestHost === $platformDomain) {
-        $articles = \\App\\Models\\Article::whereNull('shop_id')
+        $articles = \App\Models\Article::whereNull('shop_id')
             ->latest()
             ->take(3)
             ->get();
