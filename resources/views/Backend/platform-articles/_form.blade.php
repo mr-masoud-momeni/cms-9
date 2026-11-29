@@ -55,8 +55,27 @@
 </form>
 
 @section('scripts')
+<script src="{{ asset('ckeditor/ckeditor.js') }}"></script>
 <script>
 (function () {
+    // CKEditor is intentionally enabled only on the platform-admin article form.
+    if (window.CKEDITOR && document.getElementById('body')) {
+        CKEDITOR.replace('body', {
+            language: 'fa',
+            contentsLangDirection: 'rtl',
+            height: 420,
+            resize_enabled: true,
+            allowedContent: false,
+            toolbar: [
+                { name: 'styles', items: ['Format'] },
+                { name: 'basicstyles', items: ['Bold', 'Italic', 'Underline', 'Strike', '-', 'RemoveFormat'] },
+                { name: 'paragraph', items: ['NumberedList', 'BulletedList', '-', 'Blockquote', '-', 'JustifyRight', 'JustifyCenter', 'JustifyLeft'] },
+                { name: 'links', items: ['Link', 'Unlink'] },
+                { name: 'insert', items: ['Table', 'HorizontalRule'] }
+            ]
+        });
+    }
+
     var input = document.getElementById('images');
     if (!input) return;
 
