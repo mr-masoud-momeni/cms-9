@@ -17,7 +17,17 @@
                     <img class="article-cover" src="{{ asset(ltrim($image, '/')) }}" alt="{{ $article->title }}">
                 @endif
 
-                <div class="article-content">{!! nl2br(e($article->body)) !!}</div>
+                @php
+                    $body = $article->body ?? '';
+                    $containsRichText = preg_match('/<\\s*(p|h[1-6]|ul|ol|li|blockquote|table|div|br)\\b/i', $body);
+                @endphp
+                <div class="article-content">
+                    @if($containsRichText)
+                        {!! $body !!}
+                    @else
+                        {!! nl2br(e($body)) !!}
+                    @endif
+                </div>
             </article>
 
             <div class="article-cta">
