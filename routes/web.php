@@ -68,12 +68,12 @@ Route::group(
         Route::get('/dashboard', function () {return view('Backend.layouts.Master');})->name('admin.dashboard');
 
         // مقالات سایت اصلی؛ مستقل از مقاله‌های فروشگاه‌ها
-        Route::get('/platform-articles', 'PlatformArticleController@index')->name('platform-articles.index');
-        Route::get('/platform-articles/create', 'PlatformArticleController@create')->name('platform-articles.create');
-        Route::post('/platform-articles', 'PlatformArticleController@store')->name('platform-articles.store');
-        Route::get('/platform-articles/{slug}/edit', 'PlatformArticleController@edit')->name('platform-articles.edit');
-        Route::patch('/platform-articles/{slug}', 'PlatformArticleController@update')->name('platform-articles.update');
-        Route::delete('/platform-articles/{slug}', 'PlatformArticleController@destroy')->name('platform-articles.destroy');
+        Route::get('/platform-articles', 'PlatformArticleController@index')->name('admin.platform-articles.index');
+        Route::get('/platform-articles/create', 'PlatformArticleController@create')->name('admin.platform-articles.create');
+        Route::post('/platform-articles', 'PlatformArticleController@store')->name('admin.platform-articles.store');
+        Route::get('/platform-articles/{slug}/edit', 'PlatformArticleController@edit')->name('admin.platform-articles.edit');
+        Route::patch('/platform-articles/{slug}', 'PlatformArticleController@update')->name('admin.platform-articles.update');
+        Route::delete('/platform-articles/{slug}', 'PlatformArticleController@destroy')->name('admin.platform-articles.destroy');
         Route::resource('/register' , 'UserController');
    Route::post('/register/{uuid}/regenerate-password', 'UserController@regeneratePassword')->name('register.password.regenerate');
         Route::post('/category/create', 'CategoryController@save')->name('category.save');
