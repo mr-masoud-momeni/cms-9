@@ -60,6 +60,17 @@
                                     <small class="text-muted">برای جایگزینی تصویر، فایل جدید را انتخاب کنید.</small>
                                 </div>
 
+                                @if($canPin)
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="hidden" name="pin_to_top" value="0">
+                                            <input type="checkbox" name="pin_to_top" value="1" {{ old('pin_to_top', $article->pinned_at ? 1 : 0) ? 'checked' : '' }}>
+                                            پین کردن در ابتدای فهرست
+                                        </label>
+                                        <small class="text-muted" style="display:block;">مقالات پین‌شده قبل از بقیه نمایش داده می‌شوند.</small>
+                                    </div>
+                                @endif
+
                                 <button type="submit" class="btn btn-primary btn-block">ذخیره تغییرات</button>
                             </div>
                         </div>
