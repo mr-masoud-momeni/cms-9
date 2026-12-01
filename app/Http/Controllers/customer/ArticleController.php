@@ -142,6 +142,25 @@ class ArticleController extends CustomerController
             ->with('articleupdate', 'مقاله شما با موفقیت ویرایش شد.');
     }
 
+    public function togglePin($article)
+    {
+        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
+        abort_unless($canPin, 403);
+
+        $article = Article::where('shop_id', $shop->id)
+            ->where('slug', $article)
+            ->firstOrFail();
+
+        $article->pinned_at = $article->pinned_at ? null : now();
+        $article->save();
+
+        return redirect()->route('shop.article.index')
+            ->with('articleupdate', $article->pinned_at
+                ? 'مقاله به ابتدای فهرست پین شد.'
+                : 'پین مقاله برداشته شد.');
+    }
+
     public function destroy($article)
     {
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
