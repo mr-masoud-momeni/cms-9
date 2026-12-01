@@ -21,7 +21,7 @@ class CreateArticlesTable extends Migration
             $table->text('body');
             $table->string('slug');
             $table->text('images');
-            $table->dateTime('pinned_at')->nullable();
+            $table->dateTime('pinned_at', 6)->nullable();
             $table->integer('comentCount')->default(0);
             $table->integer('veiwCount')->default(0);
             $table->timestamps();
