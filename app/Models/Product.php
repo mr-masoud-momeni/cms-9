@@ -33,11 +33,13 @@ class Product extends Model
         'price',
         'unit',
         'stock',
+        'pinned_at',
     ];
 
     protected $casts = [
         'images' => 'array',
         'stock' => 'integer',
+        'pinned_at' => 'datetime',
     ];
 
     public function getStockLabelAttribute(): string
