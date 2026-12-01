@@ -50,7 +50,16 @@
                         </tbody>
                     </table>
                 </div>
-                <div class="panel-footer">Panel Footer</div>
+                <div class="panel-footer">
+                    <div class="text-muted">
+                        نمایش {{ $products->firstItem() ?? 0 }} تا {{ $products->lastItem() ?? 0 }} از {{ $products->total() }} محصول
+                    </div>
+                    @if($products->hasPages())
+                        <div class="text-center">
+                            {{ $products->links('pagination::bootstrap-4') }}
+                        </div>
+                    @endif
+                </div>
 
                 <div class="modal fade" id="DeleteModal" role="dialog">
                     <div class="modal-dialog margin-top-60">
