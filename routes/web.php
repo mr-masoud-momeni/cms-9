@@ -110,11 +110,13 @@ Route::group(
         Route::post('/settings', [ShopSettingsController::class, 'update'])->name('settings.update');
         Route::get('/password', [ShopPasswordController::class, 'edit'])->name('password.edit');
         Route::post('/password', [ShopPasswordController::class, 'update'])->name('password.update');
+        Route::post('/product/{product}/pin', 'ProductController@togglePin')->name('product.pin');
         Route::resource('/product', 'ProductController');
         Route::post('/orders/{order}/payment/approve', 'OrderController@approvePayment')->name('orders.payment.approve');
         Route::post('/orders/{order}/payment/reject', 'OrderController@rejectPayment')->name('orders.payment.reject');
         Route::post('/orders/{order}/tracking', 'OrderController@updateTrackingCode')->name('orders.tracking.update');
         Route::resource('/orders', 'OrderController');
+        Route::post('/article/{article}/pin', 'ArticleController@togglePin')->name('article.pin');
         Route::resource('/article', 'ArticleController');
         Route::post('/article/upload-image', 'ArticleController@uploadImageInText')->name('article.upload-image');
         Route::get('/category/create/article', 'CategoryController@create')->name('catArticle.create');
