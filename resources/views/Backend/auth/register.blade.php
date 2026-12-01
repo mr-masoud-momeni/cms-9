@@ -84,10 +84,15 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="content_limit">تعداد مجاز محصولات و مقاله‌ها (برای هرکدام)</label>
-                                    <input type="number" name="content_limit" class="form-control" id="content_limit"
-                                           value="{{ old('content_limit') }}" min="0" step="1" placeholder="خالی = نامحدود">
-                                    <small class="help-block">مثلاً عدد ۵ یعنی حداکثر ۵ محصول و جداگانه ۵ مقاله. خالی گذاشتن فیلد یعنی نامحدود؛ صفر یعنی امکان ثبت محصول یا مقاله جدید وجود ندارد.</small>
+                                    <label for="plan_id">پلن فروشگاه</label>
+                                    <select name="plan_id" class="form-control" id="plan_id" required>
+                                        <option value="">انتخاب پلن</option>
+                                        @foreach($plans as $plan)
+                                            <option value="{{ $plan->id }}" {{ (string) old('plan_id') === (string) $plan->id ? 'selected' : '' }}>
+                                                {{ $plan->name }} ({{ $plan->products_limit }} محصول و {{ $plan->articles_limit }} مقاله)
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
 
                                 <div class="form-group">
