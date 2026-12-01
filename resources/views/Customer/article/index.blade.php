@@ -25,6 +25,9 @@
                                 <th>ترتیب پین</th>
                             @endif
                             <th>تاریخ ارسال</th>
+                            @if($canPin)
+                                <th>وضعیت پین</th>
+                            @endif
                             <th width="50px"></th>
                             <th width="50px"></th>
                         </tr>
@@ -43,6 +46,16 @@
                                     </td>
                                 @endif
                                 <td>{{ $article->created_at }}</td>
+                                @if($canPin)
+                                    <td>
+                                        <form method="post" action="{{ route('shop.article.pin', $article->slug) }}" style="display:inline;">
+                                            {!! csrf_field() !!}
+                                            <button type="submit" class="btn btn-xs btn-default">
+                                                {{ $article->pinned_at ? 'برداشتن پین' : 'پین کردن' }}
+                                            </button>
+                                        </form>
+                                    </td>
+                                @endif
                                 <td>
                                     <a href="{{ route('shop.article.edit', $article->slug) }}">
                                         <i class="fa fa-2x fa-pencil-square-o" aria-hidden="true"></i>
