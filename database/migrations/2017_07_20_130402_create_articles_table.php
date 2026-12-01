@@ -21,11 +21,13 @@ class CreateArticlesTable extends Migration
             $table->text('body');
             $table->string('slug');
             $table->text('images');
+            $table->dateTime('pinned_at')->nullable();
             $table->integer('comentCount')->default(0);
             $table->integer('veiwCount')->default(0);
             $table->timestamps();
 
             $table->index('shop_id');
+            $table->index(['shop_id', 'pinned_at']);
         });
     }
 
