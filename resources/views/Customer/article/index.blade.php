@@ -21,6 +21,9 @@
                         <thead>
                         <tr>
                             <th>عنوان مقاله</th>
+                            @if($canPin)
+                                <th>ترتیب پین</th>
+                            @endif
                             <th>تاریخ ارسال</th>
                             <th width="50px"></th>
                             <th width="50px"></th>
@@ -30,6 +33,15 @@
                         @foreach($articles as $article)
                             <tr class="item{{ $article->id }}">
                                 <td>{{ $article->title }}</td>
+                                @if($canPin)
+                                    <td>
+                                        @if($article->pinned_at)
+                                            <span class="label label-info">پین {{ $article->pin_position ?? '—' }}</span>
+                                        @else
+                                            <span class="text-muted">—</span>
+                                        @endif
+                                    </td>
+                                @endif
                                 <td>{{ $article->created_at }}</td>
                                 <td>
                                     <a href="{{ route('shop.article.edit', $article->slug) }}">
