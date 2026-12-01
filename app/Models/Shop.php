@@ -50,12 +50,10 @@ class Shop extends Model
         'logo',
         'description',
         'shipping_cost',
-        'content_limit',
         'plan_id',
     ];
 
     protected $casts = [
-        'content_limit' => 'integer',
         'plan_id' => 'integer',
     ];
 
