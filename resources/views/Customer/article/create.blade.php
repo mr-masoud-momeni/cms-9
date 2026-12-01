@@ -39,6 +39,17 @@
                                     <small class="text-muted">یک تصویر انتخاب کنید. تصویر به WebP تبدیل و تا 800 پیکسل بهینه می‌شود.</small>
                                 </div>
 
+                                @if($canPin)
+                                    <div class="form-group">
+                                        <label>
+                                            <input type="hidden" name="pin_to_top" value="0">
+                                            <input type="checkbox" name="pin_to_top" value="1" {{ old('pin_to_top') ? 'checked' : '' }}>
+                                            پین کردن در ابتدای فهرست
+                                        </label>
+                                        <small class="text-muted" style="display:block;">مقالات پین‌شده قبل از بقیه نمایش داده می‌شوند.</small>
+                                    </div>
+                                @endif
+
                                 <button type="submit" class="btn btn-success btn-block">ارسال مقاله</button>
                             </div>
                         </div>
