@@ -14,12 +14,19 @@ class Plan extends Model
         'name',
         'products_limit',
         'articles_limit',
+        'features',
     ];
 
     protected $casts = [
         'products_limit' => 'integer',
         'articles_limit' => 'integer',
+        'features' => 'array',
     ];
+
+    public function hasFeature(string $feature): bool
+    {
+        return (bool) data_get($this->features ?? [], $feature, false);
+    }
 
     public function shops()
     {
