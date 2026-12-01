@@ -16,7 +16,7 @@ SET `features` = JSON_OBJECT(
 WHERE `slug` = 'economic';
 
 ALTER TABLE `products`
-    ADD COLUMN `pinned_at` DATETIME NULL AFTER `images`,
+    ADD COLUMN `pinned_at` DATETIME(6) NULL AFTER `images`,
     ADD INDEX `products_shop_id_pinned_at_index` (`shop_id`, `pinned_at`);
 
 ALTER TABLE `articles`
