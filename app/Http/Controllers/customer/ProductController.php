@@ -158,13 +158,9 @@ class ProductController extends CustomerController
         $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
         $validated['price-type'] = 'cash';
 
-        if ($canPin) {
-            $productData['pinned_at'] = $request->input('pin_to_top') === '1'
-                ? ($product->pinned_at ?: now())
-                : null;
-        } else {
-            $productData['pinned_at'] = null;
-        }
+        $pinTimestamp = $canPin && $request->input('pin_to_top') === '1'
+            ? ($product->pinned_at ?: now())
+            : null;
 
         if ($request->file('images')) {
             $oldImages = $product->images;
@@ -174,6 +170,7 @@ class ProductController extends CustomerController
                 'user_id' => $userId,
                 'shop_id' => $shopId,
                 'images' => $imageUrl,
+                'pinned_at' => $pinTimestamp,
             ]);
 
             $product->update($productData);
@@ -183,6 +180,7 @@ class ProductController extends CustomerController
             $productData = array_merge($validated, [
                 'user_id' => $userId,
                 'shop_id' => $shopId,
+                'pinned_at' => $pinTimestamp,
             ]);
 
             $product->update($productData);
