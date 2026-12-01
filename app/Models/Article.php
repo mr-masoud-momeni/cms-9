@@ -27,9 +27,13 @@ class Article extends Model
         'slug',
         'viewCount',
         'comentCount',
+        'pinned_at',
     ];
 
-    protected $casts = ['images' => 'array'];
+    protected $casts = [
+        'images' => 'array',
+        'pinned_at' => 'datetime',
+    ];
 
     public function getRoutekeyName()
     {
