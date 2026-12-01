@@ -11,16 +11,32 @@ class IndexController extends Controller
 {
     public function shop()
     {
-        $shopId = ShopHelper::getShopId();
+        $shop = ShopHelper::getShop();
+        $shopId = $shop->id;
+        $canPinProducts = optional($shop->plan)->hasFeature('pin_products') ?? false;
+        $canPinArticles = optional($shop->plan)->hasFeature('pin_articles') ?? false;
 
-        $products = Product::where('shop_id', $shopId)
-            ->latest()
-            ->paginate(9);
+        $productQuery = Product::where('shop_id', $shopId);
+        if ($canPinProducts) {
+            $productQuery->orderByRaw('pinned_at IS NULL ASC')
+                ->orderBy('pinned_at')
+                ->orderByRaw('CASE WHEN pinned_at IS NULL THEN created_at END DESC')
+                ->orderBy('id');
+        } else {
+            $productQuery->latest();
+        }
+        $products = $productQuery->paginate(9);
 
-        $articles = Article::where('shop_id', $shopId)
-            ->latest()
-            ->take(12)
-            ->get();
+        $articleQuery = Article::where('shop_id', $shopId);
+        if ($canPinArticles) {
+            $articleQuery->orderByRaw('pinned_at IS NULL ASC')
+                ->orderBy('pinned_at')
+                ->orderByRaw('CASE WHEN pinned_at IS NULL THEN created_at END DESC')
+                ->orderBy('id');
+        } else {
+            $articleQuery->latest();
+        }
+        $articles = $articleQuery->take(12)->get();
 
         $productCount = Product::where('shop_id', $shopId)->count();
         $postCount = Article::where('shop_id', $shopId)->count();
