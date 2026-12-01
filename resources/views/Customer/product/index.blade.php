@@ -27,6 +27,9 @@
                             @endif
                             <th>موجودی</th>
                             <th>تاریخ ارسال</th>
+                            @if($canPin)
+                                <th>وضعیت پین</th>
+                            @endif
                             <th width="50px"></th>
                             <th width="50px"></th>
                         </tr>
@@ -51,6 +54,16 @@
                                     @endif
                                 </td>
                                 <td>{{$product->created_at}}</td>
+                                @if($canPin)
+                                    <td>
+                                        <form method="post" action="{{ route('shop.product.pin', $product->slug) }}" style="display:inline;">
+                                            {!! csrf_field() !!}
+                                            <button type="submit" class="btn btn-xs btn-default">
+                                                {{ $product->pinned_at ? 'برداشتن پین' : 'پین کردن' }}
+                                            </button>
+                                        </form>
+                                    </td>
+                                @endif
                                 <td>
                                     <a href="{{route('shop.product.edit',$product->slug)}}"><i class="fa fa-2x fa-pencil-square-o" aria-hidden="true"></i></a>
                                 </td>
