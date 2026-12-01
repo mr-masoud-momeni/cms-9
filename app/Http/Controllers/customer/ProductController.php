@@ -15,11 +15,36 @@ class ProductController extends CustomerController
     {
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
 
-        $products = Product::where('shop_id', $shop->id)
-            ->latest()
-            ->paginate(10);
+        $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
 
-        return view('Customer.product.index', compact('products'));
+        $query = Product::where('shop_id', $shop->id);
+        if ($canPin) {
+            $query->orderByRaw('pinned_at IS NULL ASC')
+                ->orderBy('pinned_at')
+                ->orderByRaw('CASE WHEN pinned_at IS NULL THEN created_at END DESC')
+                ->orderBy('id');
+        } else {
+            $query->latest();
+        }
+
+        $products = $query->paginate(10);
+
+        if ($canPin) {
+            $pinPositions = Product::where('shop_id', $shop->id)
+                ->whereNotNull('pinned_at')
+                ->orderBy('pinned_at')
+                ->orderBy('id')
+                ->pluck('id')
+                ->flip();
+
+            foreach ($products as $product) {
+                if ($pinPositions->has($product->id)) {
+                    $product->pin_position = $pinPositions[$product->id] + 1;
+                }
+            }
+        }
+
+        return view('Customer.product.index', compact('products', 'canPin'));
     }
 
     public function create()
@@ -31,7 +56,9 @@ class ProductController extends CustomerController
             ->where('type', 'product')
             ->get();
 
-        return view('Customer.product.create', compact('parentCategories'));
+        $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
+
+        return view('Customer.product.create', compact('parentCategories', 'canPin'));
     }
 
     public function category() {}
@@ -41,6 +68,7 @@ class ProductController extends CustomerController
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
         $shopId = $shop->id;
         $plan = $shop->plan;
+        $canPin = $plan && $plan->hasFeature('pin_products');
 
         if (!$plan) {
             return redirect()->back()
@@ -73,6 +101,7 @@ class ProductController extends CustomerController
             'shop_id' => $shopId,
             'price-type' => 'cash',
             'images' => $imageUrl,
+            'pinned_at' => $canPin && $request->input('pin_to_top') === '1' ? now() : null,
         ]);
 
         $product = Product::create($productData);
@@ -100,7 +129,9 @@ class ProductController extends CustomerController
             ->where('type', 'product')
             ->get();
 
-        return view('Customer.product.edit', compact('product', 'parentCategories'));
+        $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
+
+        return view('Customer.product.edit', compact('product', 'parentCategories', 'canPin'));
     }
 
     public function update(Request $request, $product)
@@ -124,7 +155,16 @@ class ProductController extends CustomerController
 
         $userId = auth('shop_admin')->id();
         $shopId = $shop->id;
+        $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
         $validated['price-type'] = 'cash';
+
+        if ($canPin) {
+            $productData['pinned_at'] = $request->input('pin_to_top') === '1'
+                ? ($product->pinned_at ?: now())
+                : null;
+        } else {
+            $productData['pinned_at'] = null;
+        }
 
         if ($request->file('images')) {
             $oldImages = $product->images;
