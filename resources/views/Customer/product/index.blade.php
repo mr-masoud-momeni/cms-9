@@ -22,6 +22,9 @@
                         <thead>
                         <tr>
                             <th>عنوان محصول</th>
+                            @if($canPin)
+                                <th>ترتیب پین</th>
+                            @endif
                             <th>موجودی</th>
                             <th>تاریخ ارسال</th>
                             <th width="50px"></th>
@@ -32,6 +35,15 @@
                         @foreach($products as $product)
                             <tr class="item{{$product->id}}">
                                 <td>{{$product->title}}</td>
+                                @if($canPin)
+                                    <td>
+                                        @if($product->pinned_at)
+                                            <span class="label label-info">پین {{ $product->pin_position ?? '—' }}</span>
+                                        @else
+                                            <span class="text-muted">—</span>
+                                        @endif
+                                    </td>
+                                @endif
                                 <td>
                                     {{$product->stock_label}}
                                     @if($product->stock <= 0)
