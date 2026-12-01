@@ -4,6 +4,7 @@ namespace App\Http\Controllers\admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
+use App\Models\Plan;
 use App\Models\Permission;
 use App\Models\Role;
 use App\Services\ShopLogoService;
@@ -21,7 +22,8 @@ class UserController extends Controller
         $Users = User::all()->sortBy('id');
         $permissions = Permission::all()->sortBy('id');
         $Roles = Role::all()->sortBy('id');
-        return view('Backend.auth.register',compact('permissions', 'Roles','Users'));
+        $plans = Plan::orderBy('products_limit')->get();
+        return view('Backend.auth.register', compact('permissions', 'Roles', 'Users', 'plans'));
     }
 
     /**
@@ -49,7 +51,7 @@ class UserController extends Controller
             'nameStore' => ['required', 'string', 'max:255'],
             'domain' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1000'],
-            'content_limit' => ['nullable', 'integer', 'min:0'],
+            'plan_id' => ['required', 'integer', 'exists:plans,id'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
         ]);
 
@@ -82,7 +84,7 @@ class UserController extends Controller
             'slug' => $request->nameStoreEn,
             'logo' => $logo,
             'description' => $request->description,
-            'content_limit' => $request->input('content_limit'),
+            'plan_id' => $request->input('plan_id'),
         ]);
 
         return redirect()
@@ -167,7 +169,8 @@ class UserController extends Controller
         $User = User::where('uuid', $uuid)->firstOrFail();
         $permissions = Permission::all()->sortBy('id');
         $Roles = Role::all()->sortBy('id');
-        return view('Backend.auth.EditUser' , compact('User','permissions' , 'Roles'));
+        $plans = Plan::orderBy('products_limit')->get();
+        return view('Backend.auth.EditUser', compact('User', 'permissions', 'Roles', 'plans'));
     }
 
     /**
@@ -185,7 +188,7 @@ class UserController extends Controller
             'nameStore' => ['required', 'string', 'max:255'],
             'domain' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1000'],
-            'content_limit' => ['nullable', 'integer', 'min:0'],
+            'plan_id' => ['required', 'integer', 'exists:plans,id'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
         ]);
         $user = User::findOrFail($id);
@@ -228,7 +231,7 @@ class UserController extends Controller
                 'slug' => $request->nameStoreEn,
                 'logo' => $newLogo,
                 'description' => $request->description,
-                'content_limit' => $request->input('content_limit'),
+                'plan_id' => $request->input('plan_id'),
             ]);
             if ($request->file('logo') && $oldLogo) {
                 app(ShopLogoService::class)->delete($oldLogo);
@@ -242,7 +245,7 @@ class UserController extends Controller
                 'slug' => $request->nameStoreEn,
                 'logo' => $logo,
                 'description' => $request->description,
-                'content_limit' => $request->input('content_limit'),
+                'plan_id' => $request->input('plan_id'),
             ]);
         }
         $user->save();
