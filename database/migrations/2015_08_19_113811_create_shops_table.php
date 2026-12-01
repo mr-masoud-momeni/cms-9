@@ -16,6 +16,7 @@ class CreateShopsTable extends Migration
             $table->string('name');
             $table->unsignedInteger('products_limit');
             $table->unsignedInteger('articles_limit');
+            $table->json('features')->nullable();
             $table->timestamps();
         });
 
@@ -25,6 +26,7 @@ class CreateShopsTable extends Migration
                 'name' => 'رایگان',
                 'products_limit' => 7,
                 'articles_limit' => 7,
+                'features' => json_encode([]),
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
@@ -33,6 +35,10 @@ class CreateShopsTable extends Migration
                 'name' => 'اقتصادی',
                 'products_limit' => 50,
                 'articles_limit' => 50,
+                'features' => json_encode([
+                    'pin_products' => true,
+                    'pin_articles' => true,
+                ]),
                 'created_at' => now(),
                 'updated_at' => now(),
             ],
