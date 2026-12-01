@@ -23,6 +23,7 @@ class CreateProductsTable extends Migration
             $table->string('link',50)->nullable();
             $table->text('product-body')->nullable();
             $table->text('images');
+            $table->dateTime('pinned_at')->nullable();
             $table->text('price-type');
             $table->string('price',50)->nullable();
             $table->string('unit', 50)->default('عدد');
@@ -32,6 +33,7 @@ class CreateProductsTable extends Migration
             $table->timestamps();
 
             $table->index('shop_id');
+            $table->index(['shop_id', 'pinned_at']);
 
             //Define foreign keys
             $table->foreign('shop_id')->references('id')->on('shops')->onDelete('cascade');
