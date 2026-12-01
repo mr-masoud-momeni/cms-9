@@ -195,6 +195,25 @@ class ProductController extends CustomerController
         return redirect()->route('shop.product.index');
     }
 
+    public function togglePin($product)
+    {
+        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
+        abort_unless($canPin, 403);
+
+        $product = Product::where('shop_id', $shop->id)
+            ->where('slug', $product)
+            ->firstOrFail();
+
+        $product->pinned_at = $product->pinned_at ? null : now();
+        $product->save();
+
+        return redirect()->route('shop.product.index')
+            ->with('createproduct', $product->pinned_at
+                ? 'محصول به ابتدای فهرست پین شد.'
+                : 'پین محصول برداشته شد.');
+    }
+
     public function destroy(Request $request, $product)
     {
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
