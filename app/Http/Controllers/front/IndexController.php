@@ -5,23 +5,28 @@ namespace App\Http\Controllers\front;
 use App\Models\Article;
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Models\Shop;
 use App\Helpers\ShopHelper;
 
 class IndexController extends Controller
 {
     public function shop()
     {
-        $shop = ShopHelper::getShop();
+        // Load the current shop and plan directly so stale cached shop data
+        // cannot disable pinned sorting on the public storefront.
+        $shop = Shop::where('domain', request()->getHost())
+            ->with('plan')
+            ->firstOrFail();
         $shopId = $shop->id;
         $canPinProducts = optional($shop->plan)->hasFeature('pin_products') ?? false;
         $canPinArticles = optional($shop->plan)->hasFeature('pin_articles') ?? false;
 
         $productQuery = Product::where('shop_id', $shopId);
         if ($canPinProducts) {
-            $productQuery->orderByRaw('pinned_at IS NULL ASC')
-                ->orderBy('pinned_at')
+            $productQuery->orderByRaw('CASE WHEN pinned_at IS NULL THEN 1 ELSE 0 END ASC')
+                ->orderByRaw('CASE WHEN pinned_at IS NOT NULL THEN pinned_at END ASC')
                 ->orderByRaw('CASE WHEN pinned_at IS NULL THEN created_at END DESC')
-                ->orderBy('id');
+                ->orderBy('id', 'ASC');
         } else {
             $productQuery->latest();
         }
@@ -29,10 +34,10 @@ class IndexController extends Controller
 
         $articleQuery = Article::where('shop_id', $shopId);
         if ($canPinArticles) {
-            $articleQuery->orderByRaw('pinned_at IS NULL ASC')
-                ->orderBy('pinned_at')
+            $articleQuery->orderByRaw('CASE WHEN pinned_at IS NULL THEN 1 ELSE 0 END ASC')
+                ->orderByRaw('CASE WHEN pinned_at IS NOT NULL THEN pinned_at END ASC')
                 ->orderByRaw('CASE WHEN pinned_at IS NULL THEN created_at END DESC')
-                ->orderBy('id');
+                ->orderBy('id', 'ASC');
         } else {
             $articleQuery->latest();
         }
