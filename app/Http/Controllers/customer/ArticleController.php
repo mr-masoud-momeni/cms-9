@@ -12,22 +12,51 @@ class ArticleController extends CustomerController
     {
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
 
-        $articles = Article::where('shop_id', $shop->id)
-            ->latest()
-            ->paginate(10);
+        $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
 
-        return view('Customer.article.index', compact('articles'));
+        $query = Article::where('shop_id', $shop->id);
+        if ($canPin) {
+            $query->orderByRaw('pinned_at IS NULL ASC')
+                ->orderBy('pinned_at')
+                ->orderByRaw('CASE WHEN pinned_at IS NULL THEN created_at END DESC')
+                ->orderBy('id');
+        } else {
+            $query->latest();
+        }
+
+        $articles = $query->paginate(10);
+
+        if ($canPin) {
+            $pinPositions = Article::where('shop_id', $shop->id)
+                ->whereNotNull('pinned_at')
+                ->orderBy('pinned_at')
+                ->orderBy('id')
+                ->pluck('id')
+                ->flip();
+
+            foreach ($articles as $article) {
+                if ($pinPositions->has($article->id)) {
+                    $article->pin_position = $pinPositions[$article->id] + 1;
+                }
+            }
+        }
+
+        return view('Customer.article.index', compact('articles', 'canPin'));
     }
 
     public function create()
     {
-        return view('Customer.article.create');
+        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
+
+        return view('Customer.article.create', compact('canPin'));
     }
 
     public function store(Request $request)
     {
         $shop = Shop::where('domain', request()->getHost())->firstOrFail();
         $plan = $shop->plan;
+        $canPin = $plan && $plan->hasFeature('pin_articles');
 
         if (!$plan) {
             return redirect()->back()
@@ -55,6 +84,7 @@ class ArticleController extends CustomerController
             'title' => $validated['title'],
             'body' => $validated['body'],
             'images' => $imageUrl,
+            'pinned_at' => $canPin && $request->input('pin_to_top') === '1' ? now() : null,
         ]);
 
         return redirect()->route('shop.article.index')
@@ -69,7 +99,9 @@ class ArticleController extends CustomerController
             ->where('slug', $article)
             ->firstOrFail();
 
-        return view('Customer.article.edit', compact('article'));
+        $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
+
+        return view('Customer.article.edit', compact('article', 'canPin'));
     }
 
     public function update(Request $request, $article)
@@ -86,10 +118,15 @@ class ArticleController extends CustomerController
             'images' => 'nullable|image|mimes:jpeg,jpg,bmp,png,webp|max:5120',
         ]);
 
+        $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
+
         $data = [
             'user_id' => auth('shop_admin')->id(),
             'title' => $validated['title'],
             'body' => $validated['body'],
+            'pinned_at' => $canPin
+                ? ($request->input('pin_to_top') === '1' ? ($article->pinned_at ?: now()) : null)
+                : null,
         ];
 
         if ($request->file('images')) {
