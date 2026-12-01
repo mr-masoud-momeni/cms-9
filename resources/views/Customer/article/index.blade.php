@@ -50,9 +50,16 @@
                         </tbody>
                     </table>
 
-                    <div class="text-center">
-                        {{ $articles->links() }}
+                </div>
+                <div class="panel-footer">
+                    <div class="text-muted">
+                        نمایش {{ $articles->firstItem() ?? 0 }} تا {{ $articles->lastItem() ?? 0 }} از {{ $articles->total() }} مقاله
                     </div>
+                    @if($articles->hasPages())
+                        <div class="text-center">
+                            {{ $articles->links('pagination::bootstrap-4') }}
+                        </div>
+                    @endif
                 </div>
             </div>
 
