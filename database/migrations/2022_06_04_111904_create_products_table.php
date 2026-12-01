@@ -23,7 +23,7 @@ class CreateProductsTable extends Migration
             $table->string('link',50)->nullable();
             $table->text('product-body')->nullable();
             $table->text('images');
-            $table->dateTime('pinned_at', 6)->nullable();
+            $table->dateTime('pinned_at')->nullable();
             $table->text('price-type');
             $table->string('price',50)->nullable();
             $table->string('unit', 50)->default('عدد');
