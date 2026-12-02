@@ -66,12 +66,14 @@ class ShopLoginRateLimiter
 
     public function clearIdentity(Shop $shop, string $email, string $ip): void
     {
-        $keys = $this->keys($shop, $email, $ip);
+        [$identityKey] = $this->keys($shop, $email, $ip);
 
-        foreach ($keys as $key) {
-            RateLimiter::clear($key);
-            DB::table('shop_login_rate_limit_keys')->where('limiter_key', $key)->delete();
-        }
+        // ورود موفق فقط شمارنده همان حساب را پاک می‌کند؛ شمارنده تجمیعی IP
+        // برای جلوگیری از حمله حدس رمز روی چند حساب، تا پایان بازه باقی می‌ماند.
+        RateLimiter::clear($identityKey);
+        DB::table('shop_login_rate_limit_keys')
+            ->where('limiter_key', $identityKey)
+            ->delete();
     }
 
     public function activeLockCount(int $shopId): int
