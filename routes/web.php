@@ -176,8 +176,9 @@ Route::prefix('buyer')->middleware('shop.context')->group(function () {
         ->name('buyer.register.submit');
 
     // ---------- Forgot / Reset ----------
-    Route::get('/auth/forgot', [BuyerAuthController::class, 'showForgotForm'])
-        ->name('buyer.forgot.submit');
+    Route::get('/auth/forgot', [BuyerAuthController::class, 'showForgotForm'])->name('buyer.forgot.form');
+
+    Route::post('/auth/forgot', [BuyerAuthController::class, 'forgotPassword'])->name('buyer.forgot.submit');
 
     Route::get('/auth/reset-password', [BuyerAuthController::class, 'showResetForm'])->name('buyer.reset.form');
 
