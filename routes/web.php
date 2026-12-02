@@ -16,6 +16,7 @@ use App\Http\Controllers\customer\CardToCardController;
 use App\Http\Controllers\customer\BaleConnectionController;
 use App\Http\Controllers\customer\ShopSettingsController;
 use App\Http\Controllers\customer\ShopPasswordController;
+use App\Http\Controllers\admin\SecurityController;
 
 /*
 |--------------------------------------------------------------------------
@@ -66,6 +67,12 @@ Route::group(
     ]
     , function () {
         Route::get('/dashboard', function () {return view('Backend.layouts.Master');})->name('admin.dashboard');
+
+        // ثبت سیاست‌های امنیتی و مدیریت محدودیت ورود فروشگاه‌ها
+        Route::get('/security', [SecurityController::class, 'index'])->name('admin.security.index');
+        Route::post('/security/shops/{shopId}/clear-login-limits', [SecurityController::class, 'clearShopLoginLimits'])
+            ->whereNumber('shopId')
+            ->name('admin.security.shop-login.clear');
 
         // مقالات سایت اصلی؛ مستقل از مقاله‌های فروشگاه‌ها
         Route::get('/platform-articles', 'PlatformArticleController@index')->name('admin.platform-articles.index');
@@ -170,9 +177,7 @@ Route::prefix('buyer')->middleware('shop.context')->group(function () {
 
     // ---------- Forgot / Reset ----------
     Route::get('/auth/forgot', [BuyerAuthController::class, 'showForgotForm'])
-        ->name('buyer.forgot.form');
-
-    Route::post('/auth/forgot', [BuyerAuthController::class, 'forgotPassword'])->name('buyer.forgot.submit');
+        ->name('buyer.forgot.submit');
 
     Route::get('/auth/reset-password', [BuyerAuthController::class, 'showResetForm'])->name('buyer.reset.form');
 
@@ -185,19 +190,6 @@ Route::get('/verify-email-user/{uuid}/{token}', [BuyerController::class, 'verify
 Route::resource('buyer/order', OrderController::class)
     ->middleware('shop.context')
     ->names('buyer.order');
-
-Route::group(
-    [
-        'middleware'=>['auth:buyer','buyer.verified','role:buyer','check.shop.buyer'],
-        'namespace'=> 'App\Http\Controllers\front',
-        'prefix' => 'buyer',
-        'as' => 'buyer.',
-    ]
-    , function () {
-        Route::get('/dashboard', [BuyerController::class, 'dashboard'])->name('dashboard');
-        Route::get('/order/completed', [OrderController::class, 'completedOrders'])->name('orders.completed');
-    }
-);
 
 // Checkout / Payment
 Route::post('/checkout', [PaymentController::class, 'checkout'])->middleware('shop.context')->name('checkout');
