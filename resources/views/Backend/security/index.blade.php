@@ -21,7 +21,7 @@
                             </div>
                             <p>{{ $change->summary }}</p>
                             <h5>نحوه عملکرد</h5>
-                            <p style="white-space: pre-line;">{{ $change->implementation_details }}</p>
+                            <p>{{ $change->implementation_details }}</p>
                             <h5>روش مدیریت و رفع مشکل</h5>
                             <p style="white-space: pre-line;">{{ $change->admin_recovery }}</p>
                             <small class="text-muted">ثبت‌شده در {{ \Carbon\Carbon::parse($change->created_at)->format('Y/m/d H:i') }}</small>
