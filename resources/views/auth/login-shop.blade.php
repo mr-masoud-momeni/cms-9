@@ -11,7 +11,7 @@
     <main class="platform-auth-shell">
         <section class="platform-auth-main" aria-labelledby="login-title">
             <a class="platform-auth-brand" href="https://octoshop.ir" aria-label="صفحه اصلی اکتوشاپ">
-                <span class="platform-auth-brand-mark" aria-hidden="true">⌘</span>
+                <span class="platform-auth-brand-mark" aria-hidden="true">⌁</span>
                 <span>اکتوشاپ</span>
             </a>
 
