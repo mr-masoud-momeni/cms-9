@@ -47,5 +47,8 @@
                 <li><a class="{{ Request::is('admin/platform-articles') || Request::is('admin/platform-articles/*') ? 'active-sidebar' : '' }}" href="{{ route('admin.platform-articles.index') }}">مدیریت آموزش‌ها</a></li>
             </ul>
         </li>
+        <li class="{{ Request::is('admin/security*') ? 'open' : '' }}">
+            <a class="{{ Request::is('admin/security*') ? 'active-sidebar' : '' }}" href="{{ route('admin.security.index') }}">امنیت و تغییرات فنی</a>
+        </li>
     </ul>
 </div>
