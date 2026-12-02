@@ -192,6 +192,19 @@ Route::resource('buyer/order', OrderController::class)
     ->middleware('shop.context')
     ->names('buyer.order');
 
+Route::group(
+    [
+        'middleware'=>['auth:buyer','buyer.verified','role:buyer','check.shop.buyer'],
+        'namespace'=> 'App\\Http\\Controllers\\front',
+        'prefix' => 'buyer',
+        'as' => 'buyer.',
+    ]
+    , function () {
+        Route::get('/dashboard', [BuyerController::class, 'dashboard'])->name('dashboard');
+        Route::get('/order/completed', [OrderController::class, 'completedOrders'])->name('orders.completed');
+    }
+);
+
 // Checkout / Payment
 Route::post('/checkout', [PaymentController::class, 'checkout'])->middleware('shop.context')->name('checkout');
 Route::get('/payment', [PaymentController::class, 'index'])->middleware('shop.context')->name('payment.index');
