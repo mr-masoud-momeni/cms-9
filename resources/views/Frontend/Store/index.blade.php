@@ -32,7 +32,7 @@
                 </div>
 
                 @if($products->hasPages())
-                    <div class="shop-pagination">{{ $products->links('vendor.pagination.bootstrap-4') }}</div>
+                    <div class="shop-pagination">{{ $products->appends(['tab' => 'products'])->links('vendor.pagination.bootstrap-4') }}</div>
                 @endif
             @else
                 <div class="shop-empty">
@@ -50,6 +50,9 @@
                         @include('Frontend.Store.Partials.article-card', ['article' => $article])
                     @endforeach
                 </div>
+                @if($articles->hasPages())
+                    <div class="shop-pagination">{{ $articles->appends(['tab' => 'posts'])->links('vendor.pagination.bootstrap-4') }}</div>
+                @endif
             @else
                 <div class="shop-empty">
                     <i class="bi bi-file-text"></i>
@@ -64,6 +67,18 @@
 @section('scripts')
     <script>
     document.addEventListener('DOMContentLoaded', function () {
+        var requestedTab = new URLSearchParams(window.location.search).get('tab');
+        if (requestedTab === 'posts') {
+            document.querySelectorAll('.store-tab').forEach(function (item) {
+                var active = item.dataset.tab === 'posts';
+                item.classList.toggle('active', active);
+                item.setAttribute('aria-selected', active ? 'true' : 'false');
+            });
+            document.querySelectorAll('.store-tab-content').forEach(function (content) {
+                content.classList.toggle('active', content.dataset.content === 'posts');
+            });
+        }
+
         document.querySelectorAll('.store-tab').forEach(function (tab) {
             tab.addEventListener('click', function () {
                 var target = this.dataset.tab;
