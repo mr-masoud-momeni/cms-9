@@ -28,7 +28,7 @@
                     {{ number_format((float) $product->price) }} تومان
                 </div>
 
-                @if($product->available_stock <= 0)
+                @if($availableStock <= 0)
                     <div class="mb-3">
                         <small class="text-danger">این محصول ناموجود است.</small>
                     </div>
@@ -47,7 +47,7 @@
                                 type="button"
                                 class="quantity-button quantity-decrease"
                                 aria-label="کاهش تعداد"
-                                {{ $product->available_stock <= 0 ? 'disabled' : '' }}
+                                {{ $availableStock <= 0 ? 'disabled' : '' }}
                             >−</button>
 
                             <input
@@ -56,25 +56,25 @@
                                 name="count_product"
                                 value="1"
                                 min="1"
-                                max="{{ $product->available_stock }}"
+                                max="{{ $availableStock }}"
                                 inputmode="numeric"
                                 data-unit="{{ e($product->unit) }}"
-                                data-stock="{{ $product->available_stock }}"
-                                {{ $product->available_stock <= 0 ? 'disabled' : '' }}
+                                data-stock="{{ $availableStock }}"
+                                {{ $availableStock <= 0 ? 'disabled' : '' }}
                             >
 
                             <button
                                 type="button"
                                 class="quantity-button quantity-increase"
                                 aria-label="افزایش تعداد"
-                                {{ $product->available_stock <= 0 ? 'disabled' : '' }}
+                                {{ $availableStock <= 0 ? 'disabled' : '' }}
                             >+</button>
                         </div>
 
                         <small id="quantity-message" class="text-danger" style="display:none; margin-top:6px;"></small>
                     </div>
 
-                    <button type="submit" class="store-button" {{ $product->available_stock <= 0 ? 'disabled' : '' }}>
+                    <button type="submit" class="store-button" {{ $availableStock <= 0 ? 'disabled' : '' }}>
                         افزودن به سبد خرید
                     </button>
                 </form>

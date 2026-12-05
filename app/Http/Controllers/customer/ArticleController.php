@@ -10,7 +10,7 @@ class ArticleController extends CustomerController
 {
     public function index()
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
 
@@ -46,7 +46,7 @@ class ArticleController extends CustomerController
 
     public function create()
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
         $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
 
         return view('Customer.article.create', compact('canPin'));
@@ -54,7 +54,7 @@ class ArticleController extends CustomerController
 
     public function store(Request $request)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
         $plan = $shop->plan;
         $canPin = $plan && $plan->hasFeature('pin_articles');
 
@@ -93,7 +93,7 @@ class ArticleController extends CustomerController
 
     public function edit($article)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $article = Article::where('shop_id', $shop->id)
             ->where('slug', $article)
@@ -106,7 +106,7 @@ class ArticleController extends CustomerController
 
     public function update(Request $request, $article)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $article = Article::where('shop_id', $shop->id)
             ->where('slug', $article)
@@ -144,7 +144,7 @@ class ArticleController extends CustomerController
 
     public function togglePin($article)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
         $canPin = optional($shop->plan)->hasFeature('pin_articles') ?? false;
         abort_unless($canPin, 403);
 
@@ -163,7 +163,7 @@ class ArticleController extends CustomerController
 
     public function destroy($article)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $article = Article::where('shop_id', $shop->id)
             ->where('slug', $article)

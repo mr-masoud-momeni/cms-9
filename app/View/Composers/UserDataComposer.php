@@ -35,8 +35,8 @@ class UserDataComposer
             if ($loginCart) {
                 $order = $loginCart;
                 $orderCount = $loginCart->products->sum(fn($p) => $p->pivot->quantity);
-            $orderNumber = $loginCart->products()->count();
-        }
+                $orderNumber = $loginCart->products->count();
+            }
         } elseif (auth('web')->check()) {
             $order = 0;
         } else {

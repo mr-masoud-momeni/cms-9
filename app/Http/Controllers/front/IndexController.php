@@ -12,11 +12,8 @@ class IndexController extends Controller
 {
     public function shop()
     {
-        // Load the current shop and plan directly so stale cached shop data
-        // cannot disable pinned sorting on the public storefront.
-        $shop = Shop::where('domain', request()->getHost())
-            ->with('plan')
-            ->firstOrFail();
+        $shop = Shop::current();
+        $shop->loadMissing('plan');
         $shopId = $shop->id;
         $canPinProducts = optional($shop->plan)->hasFeature('pin_products') ?? false;
         $canPinArticles = optional($shop->plan)->hasFeature('pin_articles') ?? false;
@@ -43,8 +40,9 @@ class IndexController extends Controller
         }
         $articles = $articleQuery->paginate(12, ['*'], 'articles_page');
 
-        $productCount = Product::where('shop_id', $shopId)->count();
-        $postCount = Article::where('shop_id', $shopId)->count();
+        // paginate() already runs the total-count query for each collection.
+        $productCount = $products->total();
+        $postCount = $articles->total();
 
         return view('Frontend.Store.index', compact(
             'products',
@@ -60,6 +58,8 @@ class IndexController extends Controller
 
         abort_unless($product->shop_id === $shop->id, 404);
 
-        return view('Frontend.Store.show', compact('product'));
+        $availableStock = $product->available_stock;
+
+        return view('Frontend.Store.show', compact('product', 'availableStock'));
     }
 }

@@ -13,7 +13,7 @@ class ProductController extends CustomerController
 {
     public function index()
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
 
@@ -49,7 +49,7 @@ class ProductController extends CustomerController
 
     public function create()
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $parentCategories = Category::where('shop_id', $shop->id)
             ->where('parent_id', 0)
@@ -65,7 +65,7 @@ class ProductController extends CustomerController
 
     public function store(Request $request)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
         $shopId = $shop->id;
         $plan = $shop->plan;
         $canPin = $plan && $plan->hasFeature('pin_products');
@@ -118,7 +118,7 @@ class ProductController extends CustomerController
 
     public function edit($product)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $product = Product::where('shop_id', $shop->id)
             ->where('slug', $product)
@@ -136,7 +136,7 @@ class ProductController extends CustomerController
 
     public function update(Request $request, $product)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $product = Product::where('shop_id', $shop->id)
             ->where('slug', $product)
@@ -197,7 +197,7 @@ class ProductController extends CustomerController
 
     public function togglePin($product)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
         $canPin = optional($shop->plan)->hasFeature('pin_products') ?? false;
         abort_unless($canPin, 403);
 
@@ -216,7 +216,7 @@ class ProductController extends CustomerController
 
     public function destroy(Request $request, $product)
     {
-        $shop = Shop::where('domain', request()->getHost())->firstOrFail();
+        $shop = Shop::current();
 
         $product = Product::where('shop_id', $shop->id)
             ->findOrFail($product);
