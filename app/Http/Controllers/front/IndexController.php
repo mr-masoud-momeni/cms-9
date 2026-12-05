@@ -30,7 +30,7 @@ class IndexController extends Controller
         } else {
             $productQuery->latest();
         }
-        $products = $productQuery->paginate(9, ['*'], 'products_page');
+        $products = $productQuery->paginate(12, ['*'], 'products_page');
 
         $articleQuery = Article::where('shop_id', $shopId);
         if ($canPinArticles) {
@@ -41,7 +41,7 @@ class IndexController extends Controller
         } else {
             $articleQuery->latest();
         }
-        $articles = $articleQuery->paginate(9, ['*'], 'articles_page');
+        $articles = $articleQuery->paginate(12, ['*'], 'articles_page');
 
         $productCount = Product::where('shop_id', $shopId)->count();
         $postCount = Article::where('shop_id', $shopId)->count();
