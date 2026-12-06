@@ -32,7 +32,7 @@ class OrderController extends Controller
                 });
             })
             ->latest()
-            ->paginate(20)
+            ->paginate(10)
             ->withQueryString();
 
         return view('Customer.Orders.index', compact('orders', 'paymentMethod'));
