@@ -24,7 +24,6 @@ class OrderController extends Controller
         $orders = Order::with([
             'buyer',
             'payment',
-            'products',
         ])
             ->where('shop_id', $shop->id)
             ->when($paymentMethod, function ($query) use ($paymentMethod) {
