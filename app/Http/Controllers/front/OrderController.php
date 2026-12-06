@@ -224,7 +224,7 @@ class OrderController extends Controller
             ->where('status', Order::STATUS_PAID)
             ->where('shop_id', $currentShop->id)
             ->with('products')
-            ->paginate(10);
+            ->get();
 
         return view('Frontend.Shop.Orders.completeOrders', compact('orders'));
     }
