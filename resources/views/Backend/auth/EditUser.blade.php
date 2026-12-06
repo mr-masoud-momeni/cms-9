@@ -79,7 +79,8 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="name">نام دامنه</label>
-                                    <input type="text" name="domain" class="form-control" id="domain"  value="@if(isset(optional($User->shop)->domain)){{ optional($User->shop)->domain }}@endif" required dir="ltr">
+                                    <input type="text" name="domain" class="form-control" id="domain" value="{{ old('domain', optional($User->shop)->domain) }}" placeholder="example.com" required dir="ltr">
+                                    <small class="text-muted">دامنه را بدون www، https و مسیر وارد کنید.</small>
                                 </div>
                                 <div class="form-group">
                                     <label for="description">توضیحات فروشگاه</label>

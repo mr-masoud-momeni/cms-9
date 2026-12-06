@@ -75,7 +75,8 @@
 
                                 <div class="form-group">
                                     <label for="domain">دامنه فروشگاه</label>
-                                    <input type="text" name="domain" class="form-control" id="domain" value="{{ old('domain') }}" required dir="ltr">
+                                    <input type="text" name="domain" class="form-control" id="domain" value="{{ old('domain') }}" placeholder="example.com" required dir="ltr">
+                                    <small class="text-muted">دامنه را بدون www، https و مسیر وارد کنید.</small>
                                 </div>
 
                                 <div class="form-group">

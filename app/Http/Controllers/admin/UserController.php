@@ -9,6 +9,7 @@ use App\Models\Permission;
 use App\Models\Role;
 use App\Services\ShopLogoService;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules;
 class UserController extends Controller
 {
@@ -44,12 +45,16 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        $request->merge([
+            'domain' => $this->normalizeDomain((string) $request->input('domain', '')),
+        ]);
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:20', 'unique:users,phone'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'nameStore' => ['required', 'string', 'max:255'],
-            'domain' => ['required', 'string', 'max:255'],
+            'domain' => ['required', 'string', 'max:253', 'regex:/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/', Rule::unique('shops', 'domain')],
             'description' => ['nullable', 'string', 'max:1000'],
             'plan_id' => ['required', 'integer', 'exists:plans,id'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
@@ -133,7 +138,28 @@ class UserController extends Controller
 
     private function normalizeDomain(string $domain): string
     {
-        return trim($domain, " /\\");
+        $domain = trim($domain);
+
+        if ($domain === '') {
+            return '';
+        }
+
+        // Accept a full URL or a bare hostname, but store only the hostname.
+        $url = preg_match('#^https?://#i', $domain) ? $domain : '//' . ltrim($domain, '/');
+        $host = parse_url($url, PHP_URL_HOST);
+
+        if (! is_string($host) || $host === '') {
+            return strtolower($domain);
+        }
+
+        $host = strtolower(rtrim($host, '.'));
+
+        // Store the canonical non-www hostname used by shop resolution.
+        if (strpos($host, 'www.') === 0) {
+            $host = substr($host, 4);
+        }
+
+        return $host;
     }
 
     private function buildLoginUrl(User $user): string
@@ -182,16 +208,25 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $user = User::findOrFail($id);
+        $request->merge([
+            'domain' => $this->normalizeDomain((string) $request->input('domain', '')),
+        ]);
+
+        $domainUniqueRule = Rule::unique('shops', 'domain');
+        if ($user->shop) {
+            $domainUniqueRule->ignore($user->shop->id);
+        }
+
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20', 'unique:users,phone,' . $id],
             'nameStore' => ['required', 'string', 'max:255'],
-            'domain' => ['required', 'string', 'max:255'],
+            'domain' => ['required', 'string', 'max:253', 'regex:/^(?=.{1,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/', $domainUniqueRule],
             'description' => ['nullable', 'string', 'max:1000'],
             'plan_id' => ['required', 'integer', 'exists:plans,id'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
         ]);
-        $user = User::findOrFail($id);
         $user->name = $request->name;
         $user->phone = $request->phone;
         if($request->email && $request->email !== $user->email){
