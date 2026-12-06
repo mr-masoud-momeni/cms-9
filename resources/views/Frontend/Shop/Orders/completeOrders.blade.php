@@ -51,9 +51,6 @@
                         </div>
                     @endforeach
 
-                    <div class="mt-3">
-                        {{ $orders->links() }}
-                    </div>
                 @endif
 
             </div>
