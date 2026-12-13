@@ -47,6 +47,9 @@
         .pagination{display:flex;justify-content:center;gap:7px;list-style:none;padding:0}
         .pagination li a,.pagination li span{display:block;padding:5px 12px;border:1px solid var(--line);border-radius:7px;color:var(--muted);font-size:12px}
         .pagination li.active span{background:var(--cyan);border-color:var(--cyan);color:var(--navy)}
+        .pagination-wrap svg{width:16px!important;height:16px!important;max-width:16px;max-height:16px;display:inline-block;vertical-align:middle}
+        .pagination-wrap nav a,.pagination-wrap nav span{font-size:12px;line-height:1.5}
+        .pagination-wrap nav a svg,.pagination-wrap nav span svg{flex:none}
         .article-page{padding:55px 0 80px}
         .article-layout{max-width:820px;margin:auto}
         .back-link{color:var(--cyan);font-size:12px}
