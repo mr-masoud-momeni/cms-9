@@ -12,7 +12,9 @@
                 <h1>{{ $article->title }}</h1>
                 <div class="article-meta">منتشرشده در {{ optional($article->created_at)->format('Y/m/d') }}</div>
 
-                @php($image = data_get($article->images, 'thum'))
+                @php
+                    $image = data_get($article->images, 'thum');
+                @endphp
                 @if($image)
                     <img class="article-cover" src="{{ asset(ltrim($image, '/')) }}" alt="{{ $article->title }}">
                 @endif
