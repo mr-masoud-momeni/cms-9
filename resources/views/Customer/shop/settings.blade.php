@@ -32,6 +32,15 @@
                         </div>
 
                         <div class="form-group">
+                            <label for="default_store_tab">تب پیش‌فرض صفحه فروشگاه</label>
+                            <select name="default_store_tab" id="default_store_tab" class="form-control" required>
+                                <option value="products" {{ old('default_store_tab', $shop->default_store_tab ?? 'products') === 'products' ? 'selected' : '' }}>محصولات</option>
+                                <option value="posts" {{ old('default_store_tab', $shop->default_store_tab ?? 'products') === 'posts' ? 'selected' : '' }}>پست‌ها</option>
+                            </select>
+                            <small class="help-block">این تب هنگام ورود بازدیدکننده به فروشگاه به‌صورت پیش‌فرض فعال است؛ هر دو تب همچنان در دسترس خواهند بود.</small>
+                        </div>
+
+                        <div class="form-group">
                             <label for="logo">لوگوی فروشگاه</label>
                             @if($shop->logo)
                                 <div style="margin-bottom:10px;">
