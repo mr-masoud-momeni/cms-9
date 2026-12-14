@@ -11,19 +11,28 @@
 @endsection
 
 @section('Main')
+    @php
+        $savedDefaultTab = in_array($shop->default_store_tab ?? 'products', ['products', 'posts'], true)
+            ? ($shop->default_store_tab ?? 'products')
+            : 'products';
+        $activeTab = in_array(request()->query('tab'), ['products', 'posts'], true)
+            ? request()->query('tab')
+            : $savedDefaultTab;
+    @endphp
+
     <div class="instagram-store">
         <div class="store-tabs" role="tablist">
-            <button class="store-tab active" type="button" data-tab="products" role="tab" aria-selected="true">
+            <button class="store-tab {{ $activeTab === 'products' ? 'active' : '' }}" type="button" data-tab="products" role="tab" aria-selected="{{ $activeTab === 'products' ? 'true' : 'false' }}">
                 <i class="bi bi-grid-3x3"></i>
                 محصولات
             </button>
-            <button class="store-tab" type="button" data-tab="posts" role="tab" aria-selected="false">
+            <button class="store-tab {{ $activeTab === 'posts' ? 'active' : '' }}" type="button" data-tab="posts" role="tab" aria-selected="{{ $activeTab === 'posts' ? 'true' : 'false' }}">
                 <i class="bi bi-file-text"></i>
                 پست‌ها
             </button>
         </div>
 
-        <section class="store-tab-content active" data-content="products">
+        <section class="store-tab-content {{ $activeTab === 'products' ? 'active' : '' }}" data-content="products">
             @if($products->count())
                 <div class="shop-products">
                     @foreach($products as $product)
@@ -43,7 +52,7 @@
             @endif
         </section>
 
-        <section class="store-tab-content" data-content="posts">
+        <section class="store-tab-content {{ $activeTab === 'posts' ? 'active' : '' }}" data-content="posts">
             @if($articles->count())
                 <div class="shop-posts">
                     @foreach($articles as $article)
@@ -67,18 +76,6 @@
 @section('scripts')
     <script>
     document.addEventListener('DOMContentLoaded', function () {
-        var requestedTab = new URLSearchParams(window.location.search).get('tab');
-        if (requestedTab === 'posts') {
-            document.querySelectorAll('.store-tab').forEach(function (item) {
-                var active = item.dataset.tab === 'posts';
-                item.classList.toggle('active', active);
-                item.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
-            document.querySelectorAll('.store-tab-content').forEach(function (content) {
-                content.classList.toggle('active', content.dataset.content === 'posts');
-            });
-        }
-
         document.querySelectorAll('.store-tab').forEach(function (tab) {
             tab.addEventListener('click', function () {
                 var target = this.dataset.tab;
