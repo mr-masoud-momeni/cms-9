@@ -25,6 +25,7 @@ class ShopSettingsController extends Controller
             'description' => ['nullable', 'string', 'max:1000'],
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
             'shipping_cost' => ['required', 'integer', 'min:0'],
+            'default_store_tab' => ['required', 'in:products,posts'],
         ]);
 
         $shop = auth('shop_admin')->user()->shop;
@@ -40,6 +41,7 @@ class ShopSettingsController extends Controller
         $shop->name = $request->name;
         $shop->description = $request->description;
         $shop->shipping_cost = $request->shipping_cost;
+        $shop->default_store_tab = $request->input('default_store_tab');
         $shop->save();
 
         if ($request->file('logo') && $oldLogo) {
