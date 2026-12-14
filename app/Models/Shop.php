@@ -50,6 +50,7 @@ class Shop extends Model
         'logo',
         'description',
         'shipping_cost',
+        'default_store_tab',
         'plan_id',
     ];
 
