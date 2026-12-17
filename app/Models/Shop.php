@@ -51,6 +51,8 @@ class Shop extends Model
         'description',
         'shipping_cost',
         'default_store_tab',
+        'google_analytics_id',
+        'google_search_console_code',
         'plan_id',
     ];
 
