@@ -26,6 +26,8 @@ class ShopSettingsController extends Controller
             'logo' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:2048'],
             'shipping_cost' => ['required', 'integer', 'min:0'],
             'default_store_tab' => ['required', 'in:products,posts'],
+            'google_analytics_id' => ['nullable', 'string', 'max:20', 'regex:/^G-[A-Z0-9]{10}$/i'],
+            'google_search_console_code' => ['nullable', 'string', 'max:255', 'regex:/^[A-Za-z0-9_-]+$/'],
         ]);
 
         $shop = auth('shop_admin')->user()->shop;
@@ -42,6 +44,8 @@ class ShopSettingsController extends Controller
         $shop->description = $request->description;
         $shop->shipping_cost = $request->shipping_cost;
         $shop->default_store_tab = $request->input('default_store_tab');
+        $shop->google_analytics_id = $request->input('google_analytics_id');
+        $shop->google_search_console_code = $request->input('google_search_console_code');
         $shop->save();
 
         if ($request->file('logo') && $oldLogo) {
