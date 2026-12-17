@@ -29,6 +29,22 @@
     {{-- امکان اضافه کردن CSS دلخواه از خود صفحه --}}
     @stack('styles')
 
+    {{-- Google Search Console verification: only the current shop's code --}}
+    @if(!empty($shop->google_search_console_code))
+        <meta name="google-site-verification" content="{{ $shop->google_search_console_code }}">
+    @endif
+
+    {{-- Google Analytics 4: only the current shop's Measurement ID --}}
+    @if(!empty($shop->google_analytics_id))
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($shop->google_analytics_id) }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', @json($shop->google_analytics_id));
+        </script>
+    @endif
+
     @yield('head')
 </head>
 
