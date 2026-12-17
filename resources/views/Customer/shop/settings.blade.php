@@ -40,6 +40,47 @@
                             <small class="help-block">این تب هنگام ورود بازدیدکننده به فروشگاه به‌صورت پیش‌فرض فعال است؛ هر دو تب همچنان در دسترس خواهند بود.</small>
                         </div>
 
+                        <hr>
+                        <h4>ابزارهای گوگل</h4>
+                        <p class="help-block">برای مشاهده آمار فروشگاه، شناسه‌های اختصاصی همین دامنه را از حساب گوگل خود وارد کنید.</p>
+
+                        <div class="form-group">
+                            <label for="google_analytics_id">شناسه Google Analytics 4</label>
+                            <input
+                                type="text"
+                                name="google_analytics_id"
+                                id="google_analytics_id"
+                                class="form-control"
+                                dir="ltr"
+                                placeholder="G-XXXXXXXXXX"
+                                maxlength="20"
+                                pattern="G-[A-Za-z0-9]{10}"
+                                value="{{ old('google_analytics_id', $shop->google_analytics_id) }}"
+                            >
+                            <small class="help-block">
+                                شناسه Measurement ID را از بخش Data Streams در Google Analytics کپی کنید.
+                                <a href="https://analytics.google.com/" target="_blank" rel="noopener noreferrer">ورود به Google Analytics</a>
+                            </small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="google_search_console_code">کد تأیید Google Search Console</label>
+                            <input
+                                type="text"
+                                name="google_search_console_code"
+                                id="google_search_console_code"
+                                class="form-control"
+                                dir="ltr"
+                                placeholder="کد داخل content"
+                                maxlength="255"
+                                value="{{ old('google_search_console_code', $shop->google_search_console_code) }}"
+                            >
+                            <small class="help-block">
+                                فقط مقدار content از تگ HTML verification را وارد کنید، نه کل تگ meta.
+                                <a href="https://search.google.com/search-console/" target="_blank" rel="noopener noreferrer">ورود به Search Console</a>
+                            </small>
+                        </div>
+
                         <div class="form-group">
                             <label for="logo">لوگوی فروشگاه</label>
                             @if($shop->logo)
